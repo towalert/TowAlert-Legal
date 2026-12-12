@@ -1,85 +1,642 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b46">
   <title>TowAlert – Privacy Policy</title>
+
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; color: #1a1a1a; line-height: 1.7; }
-    h1 { font-size: 28px; margin-bottom: 4px; }
-    p.date { color: #666; margin-top: 0; margin-bottom: 40px; }
-    h2 { font-size: 18px; margin-top: 36px; border-bottom: 1px solid #eee; padding-bottom: 6px; }
-    ul { padding-left: 20px; }
-    a { color: #1A56DB; }
+    :root {
+      --navy: #102b46;
+      --blue: #164e75;
+      --orange: #f47732;
+      --background: #f4f7fa;
+      --text: #26374a;
+      --muted: #64748b;
+      --border: #dce5ed;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont,
+        'Segoe UI', sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: #075b91;
+      text-underline-offset: 3px;
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--orange);
+      outline-offset: 4px;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Header */
+
+    .hero {
+      background: linear-gradient(
+        120deg,
+        var(--navy),
+        var(--blue)
+      );
+      color: white;
+      padding: 38px 0 44px;
+      border-bottom: 5px solid var(--orange);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 26px;
+      font-weight: 750;
+      letter-spacing: -0.6px;
+    }
+
+    .brand img {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      border-radius: 14px;
+      background: white;
+    }
+
+    .eyebrow {
+      margin: 32px 0 6px;
+      color: #b8d8ed;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(34px, 6vw, 52px);
+      line-height: 1.15;
+      letter-spacing: -1.5px;
+      margin: 0 0 12px;
+    }
+
+    .date {
+      color: #d1e4f1;
+      font-size: 14px;
+      margin: 0;
+    }
+
+    /* Main layout */
+
+    .layout {
+      display: grid;
+      grid-template-columns: 235px minmax(0, 1fr);
+      gap: 30px;
+      align-items: start;
+      padding-top: 32px;
+      padding-bottom: 40px;
+    }
+
+    /* Sidebar */
+
+    .sidebar {
+      position: sticky;
+      top: 24px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .sidebar h2 {
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+
+    .sidebar a {
+      display: block;
+      font-size: 13px;
+      line-height: 1.45;
+      padding: 9px 0;
+      color: #314c62;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .sidebar a:hover {
+      color: var(--orange);
+      text-decoration: underline;
+    }
+
+    /* Policy content */
+
+    .policy {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 34px;
+      box-shadow: 0 8px 28px rgba(22, 51, 77, 0.04);
+    }
+
+    section {
+      padding: 26px 0;
+      border-bottom: 1px solid #e5ebf0;
+      scroll-margin-top: 20px;
+    }
+
+    section:last-child {
+      border-bottom: none;
+    }
+
+    section h2 {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #133b59;
+      font-size: 21px;
+      line-height: 1.35;
+      margin: 0 0 18px;
+    }
+
+    .section-number {
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      background: #e9f2f8;
+      color: #145a84;
+      border-left: 3px solid var(--orange);
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    p {
+      margin: 0 0 16px;
+    }
+
+    section p:last-child {
+      margin-bottom: 0;
+    }
+
+    strong {
+      color: #173d58;
+    }
+
+    ul {
+      padding-left: 23px;
+      margin: 8px 0;
+    }
+
+    li {
+      padding: 3px 0;
+    }
+
+    li::marker {
+      color: var(--orange);
+    }
+
+    /* Contact section */
+
+    .contact-link {
+      display: inline-block;
+      background: #eaf3fa;
+      border: 1px solid #cbdfea;
+      border-radius: 9px;
+      padding: 12px 16px;
+      font-weight: 650;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+      max-width: 100%;
+      transition: background 0.2s;
+    }
+
+    .contact-link:hover {
+      background: #d9eaf7;
+    }
+
+    /* Footer */
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 22px 0 32px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Mobile responsiveness */
+
+    @media (max-width: 760px) {
+      .container {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding-top: 20px;
+      }
+
+      .sidebar {
+        position: static;
+      }
+
+      .sidebar-links {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 14px;
+      }
+
+      .policy {
+        padding: 4px 20px;
+      }
+
+      .hero {
+        padding: 26px 0 32px;
+      }
+
+      section h2 {
+        font-size: 19px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .sidebar-links {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    /* Print-friendly layout */
+
+    @media print {
+      body {
+        background: white;
+        color: black;
+      }
+
+      .hero {
+        background: white;
+        color: black;
+        padding: 10px 0;
+      }
+
+      .eyebrow, .date {
+        color: #333;
+      }
+
+      .sidebar, footer {
+        display: none;
+      }
+
+      .layout {
+        display: block;
+      }
+
+      .policy {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+
+      section h2 {
+        break-after: avoid;
+      }
+    }
   </style>
 </head>
-<body>
 
-  <h1>Privacy Policy for TowAlert</h1>
-  <p class="date">Last updated: June 29, 2026</p>
+<body id="top">
 
-  <h2>1. Information We Collect</h2>
-  <p><strong>Account Information</strong><br>
-  When you register, we collect your email address and display name to create and manage your account.</p>
+  <!-- Header -->
 
-  <p><strong>Location Data</strong><br>
-  If you enable "Use My Location," we access your device's GPS coordinates solely to show nearby incidents on the map. We do not store your location on our servers. Map functionality is powered by Google Maps, which may independently process location data per <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</p>
+  <header class="hero">
+    <div class="container">
 
-  <p><strong>Push Notification Tokens</strong><br>
-  We collect your device's push notification token (FCM token on Android, APNs token on iOS) to send you real-time traffic incident alerts. This token is stored on our servers and linked to your account. It is deleted when you sign out or uninstall the app.</p>
+      <div class="brand">
+        <img src="logo.png" alt="TowAlert logo">
+        <span>TowAlert</span>
+      </div>
 
-  <p><strong>Device Information</strong><br>
-  We collect basic device identifiers including device type and operating system version for the purpose of routing push notifications and diagnosing technical issues.</p>
+      <p class="eyebrow">Legal &amp; Privacy</p>
 
-  <p><strong>IP Addresses</strong><br>
-  Our backend servers automatically log your IP address with each request. This data is used solely for security monitoring and is not linked to your profile.</p>
+      <h1>Privacy Policy</h1>
 
-  <p><strong>Usage Data</strong><br>
-  We collect basic app usage data (incident views, filter preferences) stored locally on your device via AsyncStorage. This data never leaves your device.</p>
+      <p class="date">
+        Last updated: June 29, 2026
+      </p>
 
-  <h2>2. How We Use Your Information</h2>
-  <ul>
-    <li>To create and authenticate your account</li>
-    <li>To send you push notifications for nearby traffic incidents</li>
-    <li>To display location-relevant content on the live map</li>
-    <li>To manage your subscription status</li>
-    <li>To diagnose technical issues and monitor for abuse</li>
-  </ul>
+    </div>
+  </header>
 
-  <h2>3. Subscription &amp; Payments</h2>
-  <p>TowAlert offers a Premium subscription at $29.99/month with a 7-day free trial. Payments are processed by Apple (App Store) or Google (Google Play). We do not store your payment information. Subscription management and cancellation is handled through your device's App Store or Google Play account settings.</p>
+  <main class="container layout">
 
-  <h2>4. Data Sharing</h2>
-  <p>We do not sell, trade, or share your personal information with third parties except:</p>
-  <ul>
-    <li><strong>Firebase (Google)</strong> — authentication and user management</li>
-    <li><strong>Google Maps</strong> — map rendering and location display</li>
-    <li><strong>Render</strong> — backend hosting (incident data, push tokens)</li>
-    <li><strong>Apple / Google</strong> — payment processing for subscriptions</li>
-  </ul>
+    <!-- Table of contents -->
 
-  <h2>5. Data Retention</h2>
-  <p>Your account data is retained as long as your account is active. Push tokens are deleted when you sign out or uninstall the app. You may request deletion of your account and all associated data by contacting us.</p>
+    <nav class="sidebar" aria-label="Table of contents">
 
-  <h2>6. Security</h2>
-  <p>All data is transmitted over HTTPS. Firebase Authentication secures your login. We enforce single-device sessions — logging in on a new device automatically signs out your previous device.</p>
+      <h2>On this page</h2>
 
-  <h2>7. Children's Privacy</h2>
-  <p>TowAlert is not directed at children under 13. We do not knowingly collect data from children.</p>
+      <div class="sidebar-links">
+        <a href="#collection">01. Information We Collect</a>
+        <a href="#usage">02. How We Use Information</a>
+        <a href="#payments">03. Subscription &amp; Payments</a>
+        <a href="#sharing">04. Data Sharing</a>
+        <a href="#retention">05. Data Retention</a>
+        <a href="#security">06. Security</a>
+        <a href="#children">07. Children's Privacy</a>
+        <a href="#rights">08. Your Rights</a>
+        <a href="#contact">09. Contact</a>
+        <a href="#changes">10. Changes</a>
+      </div>
 
-  <h2>8. Your Rights</h2>
-  <ul>
-    <li>Access or delete your account at any time</li>
-    <li>Disable push notifications in your device settings</li>
-    <li>Disable location access in your device settings</li>
-  </ul>
+    </nav>
 
-  <h2>9. Contact</h2>
-  <p>For privacy questions or data deletion requests, contact us at:<br>
-  <a href="mailto:towalertsupport@gmail.com">towalertsupport@gmail.com</a></p>
+    <!-- Privacy policy -->
 
-  <h2>10. Changes</h2>
-  <p>We may update this policy. Continued use of the app after changes constitutes acceptance of the new policy.</p>
+    <article class="policy" aria-label="Privacy policy for TowAlert">
+
+      <section id="collection">
+
+        <h2>
+          <span class="section-number" aria-hidden="true">01</span>
+          Information We Collect
+        </h2>
+
+        <p>
+          <strong>Account Information</strong><br>
+          When you register, we collect your email address
+          and display name to create and manage your account.
+        </p>
+
+        <p>
+          <strong>Location Data</strong><br>
+          If you enable "Use My Location," we access your
+          device's GPS coordinates solely to show nearby
+          incidents on the map. We do not store your location
+          on our servers. Map functionality is powered by
+          Google Maps, which may independently process
+          location data per
+          <a href="https://policies.google.com/privacy">
+            Google's Privacy Policy
+          </a>.
+        </p>
+
+        <p>
+          <strong>Push Notification Tokens</strong><br>
+          We collect your device's push notification token
+          (FCM token on Android, APNs token on iOS) to send
+          you real-time traffic incident alerts. This token
+          is stored on our servers and linked to your account.
+          It is deleted when you sign out or uninstall the app.
+        </p>
+
+        <p>
+          <strong>Device Information</strong><br>
+          We collect basic device identifiers including device
+          type and operating system version for the purpose
+          of routing push notifications and diagnosing
+          technical issues.
+        </p>
+
+        <p>
+          <strong>IP Addresses</strong><br>
+          Our backend servers automatically log your IP
+          address with each request. This data is used solely
+          for security monitoring and is not linked to your
+          profile.
+        </p>
+
+        <p>
+          <strong>Usage Data</strong><br>
+          We collect basic app usage data (incident views,
+          filter preferences) stored locally on your device
+          via AsyncStorage. This data never leaves your device.
+        </p>
+
+      </section>
+
+      <section id="usage">
+
+        <h2>
+          <span class="section-number" aria-hidden="true">02</span>
+          How We Use Your Information
+        </h2>
+
+        <ul>
+          <li>To create and authenticate your account</li>
+          <li>To send you push notifications for nearby traffic incidents</li>
+          <li>To display location-relevant content on the live map</li>
+          <li>To manage your subscription status</li>
+          <li>To diagnose technical issues and monitor for abuse</li>
+        </ul>
+
+      </section>
+
+      <section id="payments">
+
+        <h2>
+          <span class="section-number" aria-hidden="true">03</span>
+          Subscription &amp; Payments
+        </h2>
+
+        <p>
+          TowAlert offers a Premium subscription at
+          $29.99/month with a 7-day free trial. Payments
+          are processed by Apple (App Store) or Google
+          (Google Play). We do not store your payment
+          information. Subscription management and
+          cancellation is handled through your device's
+          App Store or Google Play account settings.
+        </p>
+
+      </section>
+
+      <section id="sharing">
+
+        <h2>
+          <span class="section-number" aria-hidden="true">04</span>
+          Data Sharing
+        </h2>
+
+        <p>
+          We do not sell, trade, or share your personal
+          information with third parties except:
+        </p>
+
+        <ul>
+          <li>
+            <strong>Firebase (Google)</strong> —
+            authentication and user management
+          </li>
+          <li>
+            <strong>Google Maps</strong> —
+            map rendering and location display
+          </li>
+          <li>
+            <strong>Render</strong> —
+            backend hosting (incident data, push tokens)
+          </li>
+          <li>
+            <strong>Apple / Google</strong> —
+            payment processing for subscriptions
+          </li>
+        </ul>
+
+      </section>
+
+      <section id="retention">
+
+        <h2>
+          <span class="section-number" aria-hidden="true">05</span>
+          Data Retention
+        </h2>
+
+        <p>
+          Your account data is retained as long as your
+          account is active. Push tokens are deleted when
+          you sign out or uninstall the app. You may request
+          deletion of your account and all associated data
+          by contacting us.
+        </p>
+
+      </section>
+
+      <section id="security">
+
+        <h2>
+          <span class="section-number" aria-hidden="true">06</span>
+          Security
+        </h2>
+
+        <p>
+          All data is transmitted over HTTPS. Firebase
+          Authentication secures your login. We enforce
+          single-device sessions — logging in on a new
+          device automatically signs out your previous device.
+        </p>
+
+      </section>
+
+      <section id="children">
+
+        <h2>
+          <span class="section-number" aria-hidden="true">07</span>
+          Children's Privacy
+        </h2>
+
+        <p>
+          TowAlert is not directed at children under 13.
+          We do not knowingly collect data from children.
+        </p>
+
+      </section>
+
+      <section id="rights">
+
+        <h2>
+          <span class="section-number" aria-hidden="true">08</span>
+          Your Rights
+        </h2>
+
+        <ul>
+          <li>Access or delete your account at any time</li>
+          <li>Disable push notifications in your device settings</li>
+          <li>Disable location access in your device settings</li>
+        </ul>
+
+      </section>
+
+      <section id="contact">
+
+        <h2>
+          <span class="section-number" aria-hidden="true">09</span>
+          Contact
+        </h2>
+
+        <p>
+          For privacy questions or data deletion requests,
+          contact us at:
+        </p>
+
+        <a
+          class="contact-link"
+          href="mailto:towalertsupport@gmail.com"
+        >
+          towalertsupport@gmail.com
+        </a>
+
+      </section>
+
+      <section id="changes">
+
+        <h2>
+          <span class="section-number" aria-hidden="true">10</span>
+          Changes
+        </h2>
+
+        <p>
+          We may update this policy. Continued use of the
+          app after changes constitutes acceptance of
+          the new policy.
+        </p>
+
+      </section>
+
+    </article>
+
+  </main>
+
+  <!-- Footer -->
+
+  <footer>
+    <div class="container footer-content">
+
+      <span>
+        &copy; 2026 TowAlert. All rights reserved.
+      </span>
+
+      <a href="#top">Back to top &uarr;</a>
+
+    </div>
+  </footer>
 
 </body>
 </html>
