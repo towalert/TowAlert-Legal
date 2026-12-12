@@ -1,141 +1,748 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Account Deletion – TowAlert</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b46">
+  <title>TowAlert – Account Deletion</title>
+
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #102b46;
+      --blue: #164e75;
+      --orange: #f47732;
+      --background: #f4f7fa;
+      --text: #26374a;
+      --muted: #64748b;
+      --border: #dce5ed;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont,
+        'Segoe UI', sans-serif;
       font-size: 16px;
-      line-height: 1.7;
-      color: #222;
-      background: #fff;
-      padding: 40px 20px;
-      max-width: 800px;
-      margin: 0 auto;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
     }
-    h1 {
-      font-size: 28px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-    .subtitle {
-      font-size: 14px;
-      color: #666;
-      margin-bottom: 36px;
-    }
-    h2 {
-      font-size: 18px;
-      font-weight: 600;
-      margin-top: 32px;
-      margin-bottom: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    p {
-      margin-bottom: 14px;
-    }
-    ol, ul {
-      margin: 10px 0 14px 24px;
-    }
-    li {
-      margin-bottom: 6px;
-    }
+
     a {
-      color: #0066cc;
+      color: #075b91;
+      text-underline-offset: 3px;
+      overflow-wrap: anywhere;
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--orange);
+      outline-offset: 4px;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Header */
+
+    .hero {
+      background: linear-gradient(
+        120deg,
+        var(--navy),
+        var(--blue)
+      );
+      color: white;
+      padding: 38px 0 44px;
+      border-bottom: 5px solid var(--orange);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 26px;
+      font-weight: 750;
+      letter-spacing: -0.6px;
+    }
+
+    .brand img {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      border-radius: 14px;
+      background: white;
+    }
+
+    .eyebrow {
+      margin: 32px 0 6px;
+      color: #b8d8ed;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(34px, 6vw, 52px);
+      line-height: 1.15;
+      letter-spacing: -1.5px;
+      margin: 0 0 12px;
+    }
+
+    .date {
+      color: #d1e4f1;
+      font-size: 14px;
+      margin: 0;
+    }
+
+    /* Main layout */
+
+    .layout {
+      display: grid;
+      grid-template-columns: 235px minmax(0, 1fr);
+      gap: 30px;
+      align-items: start;
+      padding-top: 32px;
+      padding-bottom: 40px;
+    }
+
+    /* Sidebar */
+
+    .sidebar {
+      position: sticky;
+      top: 24px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .sidebar h2 {
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+
+    .sidebar a {
+      display: block;
+      font-size: 13px;
+      line-height: 1.45;
+      padding: 9px 0;
+      color: #314c62;
       text-decoration: none;
     }
-    a:hover {
+
+    .sidebar a:hover {
+      color: var(--orange);
       text-decoration: underline;
     }
-    .contact-block {
-      margin-top: 40px;
-      padding: 20px;
-      background: #f7f7f7;
-      border-radius: 8px;
-      font-size: 15px;
+
+    .related-links {
+      border-top: 1px solid var(--border);
+      margin-top: 16px;
+      padding-top: 16px;
     }
-    hr {
-      border: none;
-      border-top: 1px solid #e0e0e0;
-      margin: 36px 0;
+
+    /* Main content */
+
+    .policy {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 34px;
+      box-shadow: 0 8px 28px rgba(22, 51, 77, 0.04);
+    }
+
+    .intro {
+      padding: 26px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 17px;
+    }
+
+    section {
+      padding: 26px 0;
+      border-bottom: 1px solid #e5ebf0;
+      scroll-margin-top: 20px;
+    }
+
+    section:last-child {
+      border-bottom: none;
+    }
+
+    section h2 {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #133b59;
+      font-size: 21px;
+      line-height: 1.35;
+      margin: 0 0 18px;
+    }
+
+    .section-number {
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      background: #e9f2f8;
+      color: #145a84;
+      border-left: 3px solid var(--orange);
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    p {
+      margin: 0 0 16px;
+    }
+
+    section p:last-child {
+      margin-bottom: 0;
+    }
+
+    strong {
+      color: #173d58;
+    }
+
+    ul {
+      padding-left: 23px;
+      margin: 8px 0 16px;
+    }
+
+    li {
+      padding: 4px 0;
+    }
+
+    li::marker {
+      color: var(--orange);
+    }
+
+    /* Deletion steps */
+
+    .steps {
+      list-style: none;
+      counter-reset: step;
+      padding: 0;
+      margin: 20px 0;
+    }
+
+    .steps li {
+      counter-increment: step;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #f7f9fc;
+      border: 1px solid #e5ebf0;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    .steps li::before {
+      content: counter(step);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      background: var(--blue);
+      color: white;
+      border-radius: 50%;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* Important notices */
+
+    .notice {
+      background: #fff8f0;
+      border: 1px solid #f4dfc8;
+      border-left: 4px solid var(--orange);
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin: 20px 0;
+      color: #694522;
+    }
+
+    .notice strong {
+      display: block;
+      color: #914b17;
+      margin-bottom: 4px;
+    }
+
+    /* Email button */
+
+    .email-button {
+      display: inline-block;
+      background: var(--blue);
+      color: white;
+      padding: 13px 22px;
+      border-radius: 9px;
+      font-size: 15px;
+      font-weight: 650;
+      text-decoration: none;
+      margin: 4px 0 20px;
+      transition: background 0.2s;
+    }
+
+    .email-button:hover {
+      background: var(--navy);
+    }
+
+    /* Subscription platforms */
+
+    .platforms {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 20px 0;
+    }
+
+    .platform {
+      background: #f7f9fc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .platform h3 {
+      margin: 0 0 10px;
+      color: var(--navy);
+      font-size: 16px;
+    }
+
+    .platform p {
+      font-size: 14px;
+      margin: 0;
+      color: #526779;
+    }
+
+    /* Contact */
+
+    .contact-block {
+      background: #f7f9fc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .contact-link {
+      display: inline-block;
+      background: #eaf3fa;
+      border: 1px solid #cbdfea;
+      border-radius: 9px;
+      padding: 12px 16px;
+      font-weight: 650;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+      max-width: 100%;
+      margin-top: 12px;
+    }
+
+    .contact-link:hover {
+      background: #d9eaf7;
+    }
+
+    /* Footer */
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 22px 0 32px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    /* Mobile responsiveness */
+
+    @media (max-width: 760px) {
+      .container {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding-top: 20px;
+      }
+
+      .sidebar {
+        position: static;
+      }
+
+      .sidebar-links {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 14px;
+      }
+
+      .policy {
+        padding: 4px 20px;
+      }
+
+      .hero {
+        padding: 26px 0 32px;
+      }
+
+      section h2 {
+        font-size: 19px;
+      }
+
+      .platforms {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .sidebar-links {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    @media print {
+      body {
+        background: white;
+        color: black;
+      }
+
+      .hero {
+        background: white;
+        color: black;
+        padding: 10px 0;
+      }
+
+      .eyebrow, .date {
+        color: #333;
+      }
+
+      .sidebar, footer {
+        display: none;
+      }
+
+      .layout {
+        display: block;
+      }
+
+      .policy {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+
+      section h2 {
+        break-after: avoid;
+      }
     }
   </style>
 </head>
-<body>
 
-  <h1>Account Deletion – TowAlert</h1>
-  <p class="subtitle">Last updated: June 4, 2026</p>
+<body id="top">
 
-  <p>
-    TowAlert respects your right to control your personal data. This page explains how to delete your account and what happens to your data when you do.
-  </p>
+  <!-- Header -->
 
-  <hr />
+  <header class="hero">
+    <div class="container">
 
-  <h2>How to Delete Your Account</h2>
+      <div class="brand">
+        <img src="logo.png" alt="TowAlert logo">
+        <span>TowAlert</span>
+      </div>
 
-  <p>You can delete your account directly inside the app at any time:</p>
-  <ol>
-    <li>Open the TowAlert app</li>
-    <li>Go to <strong>Settings</strong></li>
-    <li>Go to <strong>Your Username</strong></li>
-    <li>Tap <strong>Delete Account</strong></li>
-    <li>Confirm your choice when prompted</li>
-  </ol>
+      <p class="eyebrow">Legal &amp; Privacy</p>
 
-  <p>
-    Your account will be permanently deleted immediately. This action cannot be undone.
-  </p>
+      <h1>Account Deletion</h1>
 
-  <h2>Request Deletion by Email</h2>
+      <p class="date">
+        Last updated: June 4, 2026
+      </p>
 
-  <p>
-    If you are unable to access the app or prefer to request deletion by email, contact us at:
-    <br /><a href="mailto:towalertsupport@gmail.com">towalertsupport@gmail.com</a>
-  </p>
-  <p>
-    Please include the email address associated with your TowAlert account in your request. We will process your deletion within <strong>30 days</strong> of receiving your request and confirm by email once complete.
-  </p>
+    </div>
+  </header>
 
-  <h2>What Data Gets Deleted</h2>
+  <main class="container layout">
 
-  <p>When your account is deleted, the following data is permanently removed from our systems:</p>
-  <ul>
-    <li>Your account information (name, email address, password)</li>
-    <li>Your saved incident history and alert preferences</li>
-    <li>Your push notification tokens</li>
-    <li>Your subscription and payment records held by TowAlert</li>
-    <li>Any other data associated with your account</li>
-  </ul>
+    <!-- Sidebar -->
 
-  <p>
-    Please note that payment transaction records held by Apple (App Store) or Google (Google Play) are subject to their own data retention policies and are not controlled by TowAlert.
-  </p>
+    <nav class="sidebar" aria-label="Table of contents">
 
-  <h2>Active Subscriptions</h2>
+      <h2>On this page</h2>
 
-  <p>
-    Deleting your account does not automatically cancel an active subscription. Before deleting your account, please cancel your subscription through:
-  </p>
-  <ul>
-    <li><strong>iPhone/iPad:</strong> Settings → Apple ID → Subscriptions → TowAlert → Cancel</li>
-    <li><strong>Android:</strong> Google Play Store → Subscriptions → TowAlert → Cancel</li>
-  </ul>
-  <p>
-    We do not offer refunds for unused portions of a billing period. For questions about billing, contact us at <a href="mailto:towalertsupport@gmail.com">towalertsupport@gmail.com</a>.
-  </p>
+      <div class="sidebar-links">
+        <a href="#delete">01. Delete Your Account</a>
+        <a href="#email">02. Request Deletion by Email</a>
+        <a href="#data">03. What Data Gets Deleted</a>
+        <a href="#subscriptions">04. Active Subscriptions</a>
+        <a href="#contact">05. Contact</a>
+      </div>
 
-  <hr />
+      <div class="related-links">
+        <h2>Legal Documents</h2>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-of-service.html">Terms of Service</a>
+      </div>
 
-  <div class="contact-block">
-    <strong>Contact</strong><br />
-    TowAlert<br />
-    Ottawa, Ontario, Canada<br />
-    <a href="mailto:towalertsupport@gmail.com">towalertsupport@gmail.com</a>
-  </div>
+    </nav>
+
+    <!-- Account deletion content -->
+
+    <article class="policy" aria-label="TowAlert account deletion">
+
+      <div class="intro">
+        TowAlert respects your right to control your personal
+        data. This page explains how to delete your account
+        and what happens to your data when you do.
+      </div>
+
+      <section id="delete">
+
+        <h2>
+          <span class="section-number" aria-hidden="true">01</span>
+          How to Delete Your Account
+        </h2>
+
+        <p>
+          You can delete your account directly inside
+          the app at any time:
+        </p>
+
+        <ol class="steps">
+          <li>
+            <span>Open the <strong>TowAlert app</strong></span>
+          </li>
+
+          <li>
+            <span>Go to <strong>Settings</strong></span>
+          </li>
+
+          <li>
+            <span>Go to <strong>Your Username</strong></span>
+          </li>
+
+          <li>
+            <span>Tap <strong>Delete Account</strong></span>
+          </li>
+
+          <li>
+            <span>Confirm your choice when prompted</span>
+          </li>
+        </ol>
+
+        <div class="notice">
+          <strong>Permanent account deletion</strong>
+          Your account will be permanently deleted immediately.
+          This action cannot be undone.
+        </div>
+
+      </section>
+
+      <section id="email">
+
+        <h2>
+          <span class="section-number" aria-hidden="true">02</span>
+          Request Deletion by Email
+        </h2>
+
+        <p>
+          If you are unable to access the app or prefer to
+          request deletion by email, contact us at:
+        </p>
+
+        <p>
+          <a href="mailto:towalertsupport@gmail.com">
+            towalertsupport@gmail.com
+          </a>
+        </p>
+
+        <a
+          class="email-button"
+          href="mailto:towalertsupport@gmail.com?subject=TowAlert%20Account%20Deletion%20Request"
+        >
+          Request Account Deletion
+        </a>
+
+        <p>
+          Please include the email address associated with
+          your TowAlert account in your request.
+          We will process your deletion within
+          <strong>30 days</strong> of receiving your request
+          and confirm by email once complete.
+        </p>
+
+      </section>
+
+      <section id="data">
+
+        <h2>
+          <span class="section-number" aria-hidden="true">03</span>
+          What Data Gets Deleted
+        </h2>
+
+        <p>
+          When your account is deleted, the following data
+          is permanently removed from our systems:
+        </p>
+
+        <ul>
+          <li>
+            Your account information
+            (name, email address, password)
+          </li>
+
+          <li>
+            Your saved incident history and alert preferences
+          </li>
+
+          <li>
+            Your push notification tokens
+          </li>
+
+          <li>
+            Your subscription and payment records held
+            by TowAlert
+          </li>
+
+          <li>
+            Any other data associated with your account
+          </li>
+        </ul>
+
+        <p>
+          Please note that payment transaction records held
+          by Apple (App Store) or Google (Google Play) are
+          subject to their own data retention policies and
+          are not controlled by TowAlert.
+        </p>
+
+      </section>
+
+      <section id="subscriptions">
+
+        <h2>
+          <span class="section-number" aria-hidden="true">04</span>
+          Active Subscriptions
+        </h2>
+
+        <div class="notice">
+          <strong>Cancel your subscription separately</strong>
+          Deleting your account does not automatically
+          cancel an active subscription.
+        </div>
+
+        <p>
+          Before deleting your account, please cancel
+          your subscription through:
+        </p>
+
+        <div class="platforms">
+
+          <div class="platform">
+            <h3>iPhone / iPad</h3>
+
+            <p>
+              Settings &rarr; Apple ID &rarr; Subscriptions
+              &rarr; TowAlert &rarr; Cancel
+            </p>
+          </div>
+
+          <div class="platform">
+            <h3>Android</h3>
+
+            <p>
+              Google Play Store &rarr; Subscriptions
+              &rarr; TowAlert &rarr; Cancel
+            </p>
+          </div>
+
+        </div>
+
+        <p>
+          We do not offer refunds for unused portions
+          of a billing period. For questions about billing,
+          contact us at
+          <a href="mailto:towalertsupport@gmail.com">
+            towalertsupport@gmail.com</a>.
+        </p>
+
+      </section>
+
+      <section id="contact">
+
+        <h2>
+          <span class="section-number" aria-hidden="true">05</span>
+          Contact
+        </h2>
+
+        <div class="contact-block">
+
+          <strong>TowAlert</strong><br>
+          Ottawa, Ontario, Canada<br>
+
+          <a
+            class="contact-link"
+            href="mailto:towalertsupport@gmail.com"
+          >
+            towalertsupport@gmail.com
+          </a>
+
+        </div>
+
+      </section>
+
+    </article>
+
+  </main>
+
+  <!-- Footer -->
+
+  <footer>
+    <div class="container footer-content">
+
+      <span>
+        &copy; 2026 TowAlert. All rights reserved.
+      </span>
+
+      <div class="footer-links">
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-of-service.html">Terms of Service</a>
+        <a href="#top">Back to top &uarr;</a>
+      </div>
+
+    </div>
+  </footer>
 
 </body>
 </html>
