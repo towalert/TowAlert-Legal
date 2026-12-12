@@ -1,121 +1,1182 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b46">
   <title>TowAlert – Terms of Service</title>
+
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; color: #1a1a1a; line-height: 1.7; }
-    h1 { font-size: 28px; margin-bottom: 4px; }
-    p.date { color: #666; margin-top: 0; margin-bottom: 40px; }
-    h2 { font-size: 18px; margin-top: 36px; border-bottom: 1px solid #eee; padding-bottom: 6px; }
-    ul { padding-left: 20px; }
-    ol { padding-left: 20px; }
-    a { color: #1A56DB; }
+    :root {
+      --navy: #102b46;
+      --blue: #164e75;
+      --orange: #f47732;
+      --background: #f4f7fa;
+      --text: #26374a;
+      --muted: #64748b;
+      --border: #dce5ed;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont,
+        'Segoe UI', sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: #075b91;
+      text-underline-offset: 3px;
+      overflow-wrap: anywhere;
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--orange);
+      outline-offset: 4px;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Header */
+
+    .hero {
+      background: linear-gradient(
+        120deg,
+        var(--navy),
+        var(--blue)
+      );
+      color: white;
+      padding: 38px 0 44px;
+      border-bottom: 5px solid var(--orange);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 26px;
+      font-weight: 750;
+      letter-spacing: -0.6px;
+    }
+
+    .brand img {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      border-radius: 14px;
+      background: white;
+    }
+
+    .eyebrow {
+      margin: 32px 0 6px;
+      color: #b8d8ed;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(34px, 6vw, 52px);
+      line-height: 1.15;
+      letter-spacing: -1.5px;
+      margin: 0 0 12px;
+    }
+
+    .date {
+      color: #d1e4f1;
+      font-size: 14px;
+      margin: 0;
+    }
+
+    /* Main layout */
+
+    .layout {
+      display: grid;
+      grid-template-columns: 235px minmax(0, 1fr);
+      gap: 30px;
+      align-items: start;
+      padding-top: 32px;
+      padding-bottom: 40px;
+    }
+
+    /* Sidebar */
+
+    .sidebar {
+      position: sticky;
+      top: 24px;
+      max-height: calc(100vh - 48px);
+      overflow-y: auto;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      scrollbar-width: thin;
+    }
+
+    .sidebar h2 {
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+
+    .sidebar a {
+      display: block;
+      font-size: 13px;
+      line-height: 1.45;
+      padding: 9px 0;
+      color: #314c62;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .sidebar a:hover {
+      color: var(--orange);
+      text-decoration: underline;
+    }
+
+    /* Terms content */
+
+    .policy {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 34px;
+      box-shadow: 0 8px 28px rgba(22, 51, 77, 0.04);
+    }
+
+    section {
+      padding: 26px 0;
+      border-bottom: 1px solid #e5ebf0;
+      scroll-margin-top: 20px;
+    }
+
+    section:last-child {
+      border-bottom: none;
+    }
+
+    section h2 {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #133b59;
+      font-size: 21px;
+      line-height: 1.35;
+      margin: 0 0 18px;
+    }
+
+    .section-number {
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      background: #e9f2f8;
+      color: #145a84;
+      border-left: 3px solid var(--orange);
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    p {
+      margin: 0 0 16px;
+    }
+
+    section p:last-child {
+      margin-bottom: 0;
+    }
+
+    strong {
+      color: #173d58;
+    }
+
+    ul, ol {
+      padding-left: 23px;
+      margin: 8px 0;
+    }
+
+    li {
+      padding: 5px 0;
+    }
+
+    li::marker {
+      color: var(--orange);
+      font-weight: 600;
+    }
+
+    /* Contact section */
+
+    .contact-link {
+      display: inline-block;
+      background: #eaf3fa;
+      border: 1px solid #cbdfea;
+      border-radius: 9px;
+      padding: 12px 16px;
+      font-weight: 650;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+      max-width: 100%;
+      transition: background 0.2s;
+    }
+
+    .contact-link:hover {
+      background: #d9eaf7;
+    }
+
+    /* Footer */
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 22px 0 32px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Mobile responsiveness */
+
+    @media (max-width: 760px) {
+      .container {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding-top: 20px;
+      }
+
+      .sidebar {
+        position: static;
+        max-height: none;
+        overflow: visible;
+      }
+
+      .sidebar-links {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 14px;
+      }
+
+      .policy {
+        padding: 4px 20px;
+      }
+
+      .hero {
+        padding: 26px 0 32px;
+      }
+
+      section h2 {
+        font-size: 19px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .sidebar-links {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    /* Print-friendly layout */
+
+    @media print {
+      body {
+        background: white;
+        color: black;
+      }
+
+      .hero {
+        background: white;
+        color: black;
+        padding: 10px 0;
+      }
+
+      .eyebrow, .date {
+        color: #333;
+      }
+
+      .sidebar, footer {
+        display: none;
+      }
+
+      .layout {
+        display: block;
+      }
+
+      .policy {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+
+      section h2 {
+        break-after: avoid;
+      }
+    }
   </style>
 </head>
-<body>
 
-  <h1>Terms of Service for TowAlert</h1>
-  <p class="date">Last updated: June 4, 2026</p>
+<body id="top">
 
-  <h2>AGREEMENT TO TERMS</h2>
-  <p>Disclaimer: TowAlert provides real-time traffic incident information as leads only and is not liable for any damages that may occur when our users act upon this information. We assume all tow operators will operate in full compliance with local laws and regulations. These Terms of Service constitute a legally binding agreement made between you, whether personally or on behalf of an entity ("you"), and TowAlert ("Company", "we", "us", or "our"), concerning your access to and use of the TowAlert mobile application and any related media, media channel, or mobile service (collectively, the "App"). You agree that by accessing the App, you have read, understood, and agree to be bound by all of these Terms of Service. IF YOU DO NOT AGREE WITH ALL OF THESE TERMS, THEN YOU ARE EXPRESSLY PROHIBITED FROM USING THE APP AND YOU MUST DISCONTINUE USE IMMEDIATELY.</p>
-  <p>We reserve the right, in our sole discretion, to make changes or modifications to these Terms at any time and for any reason. We will alert you about any changes by updating the "Last updated" date of these Terms, and you waive any right to receive specific notice of each such change. Your continued use of the App after the date such revised Terms are posted constitutes your acceptance of the changes.</p>
-  <p>The App is intended for users who are at least 18 years old. Persons under the age of 18 are not permitted to use or register for the App.</p>
+  <!-- Header -->
 
-  <h2>INTELLECTUAL PROPERTY RIGHTS</h2>
-  <p>Unless otherwise indicated, the App is our proprietary property and all source code, databases, functionality, software, designs, audio, video, text, photographs, and graphics on the App (collectively, the "Content") and the trademarks, service marks, and logos contained therein (the "Marks") are owned or controlled by us or licensed to us, and are protected by copyright and trademark laws and various other intellectual property rights and unfair competition laws of Canada, international copyright laws, and international conventions. The Content and the Marks are provided "AS IS" for your information and personal use only. Except as expressly provided in these Terms, no part of the App and no Content or Marks may be copied, reproduced, republished, uploaded, posted, publicly displayed, encoded, translated, transmitted, distributed, sold, licensed, or otherwise exploited for any commercial purpose whatsoever, without our express prior written permission.</p>
+  <header class="hero">
+    <div class="container">
 
-  <h2>USER REPRESENTATIONS</h2>
-  <p>By using the App, you represent and warrant that: (1) all registration information you submit will be true, accurate, current, and complete; (2) you will maintain the accuracy of such information and promptly update such registration information as necessary; (3) you have the legal capacity and you agree to comply with these Terms; (4) you are not a minor in the jurisdiction in which you reside; (5) you will not access the App through automated or non-human means, whether through a bot, script, or otherwise; (6) you will not use the App for any illegal or unauthorized purpose; and (7) your use of the App will not violate any applicable law or regulation.</p>
-  <p>If you provide any information that is untrue, inaccurate, not current, or incomplete, we have the right to suspend or terminate your account and refuse any and all current or future use of the App.</p>
+      <div class="brand">
+        <img src="logo.png" alt="TowAlert logo">
+        <span>TowAlert</span>
+      </div>
 
-  <h2>USER REGISTRATION</h2>
-  <p>You are required to register to use the App. You agree to keep your password confidential and will be responsible for all use of your account and password. Only one active session is permitted per account at a time — logging in on a new device will automatically sign out any existing session. Account sharing is strictly prohibited. We reserve the right to force a log-out or terminate any account we suspect is engaged in account sharing. We reserve the right to remove, reclaim, or change a username you select if we determine, in our sole discretion, that such username is inappropriate, obscene, or otherwise objectionable.</p>
+      <p class="eyebrow">Legal &amp; Privacy</p>
 
-  <h2>FEES AND PAYMENT</h2>
-  <p>TowAlert offers a Premium subscription at $30/month (Canadian Dollars). You may be required to pay a fee to access certain features of the App. You agree to provide current, complete, and accurate purchase and account information for all purchases made via the App. You further agree to promptly update account and payment information, including email address, payment method, and payment card expiration date, so that we can complete your transactions and contact you as needed.</p>
-  <p>All payments are processed through the Apple App Store or Google Play Store, as applicable, and are subject to their respective terms and policies. We may change prices at any time with reasonable notice. All payments shall be in Canadian Dollars.</p>
-  <p>If your purchase is subject to recurring charges, you consent to our charging your payment method on a recurring basis without requiring your prior approval for each recurring charge, until you notify us of your cancellation. We reserve the right to correct any errors or mistakes in pricing, even if we have already requested or received payment.</p>
+      <h1>Terms of Service</h1>
 
-  <h2>FREE TRIAL</h2>
-  <p>We offer a 7-day free trial to new subscribers who register with the App. Your account will be charged according to your chosen subscription plan at the end of the free trial period unless you cancel at least 24 hours before the trial ends. The free trial is available to new subscribers only and may not be combined with any other offer.</p>
+      <p class="date">
+        Last updated: June 4, 2026
+      </p>
 
-  <h2>CANCELLATION</h2>
-  <p>You can cancel your subscription at any time through your Apple App Store or Google Play account settings. Your cancellation will take effect at the end of the current paid billing period. We do not offer refunds for partial subscription periods. If you are unsatisfied with our services, please contact us at <a href="mailto:towalertsupport@gmail.com">towalertsupport@gmail.com</a>.</p>
+    </div>
+  </header>
 
-  <h2>PROHIBITED ACTIVITIES</h2>
-  <p>You may not access or use the App for any purpose other than that for which we make the App available. As a user of the App, you agree not to:</p>
-  <ol>
-    <li>Systematically retrieve data or other content from the App to create or compile, directly or indirectly, a collection, compilation, database, or directory without written permission from us.</li>
-    <li>Make any unauthorized use of the App, including collecting email addresses of users by electronic or other means for the purpose of sending unsolicited email, or creating user accounts by automated means or under false pretenses.</li>
-    <li>Circumvent, disable, or otherwise interfere with security-related features of the App, including features that prevent or restrict the use or copying of any Content.</li>
-    <li>Trick, defraud, or mislead us and other users, especially in any attempt to learn sensitive account information such as user passwords.</li>
-    <li>Make improper use of our support services or submit false reports of abuse or misconduct.</li>
-    <li>Interfere with, disrupt, or create an undue burden on the App or the networks or services connected to the App.</li>
-    <li>Engage in any automated use of the system, such as using scripts or bots, or using any data mining, robots, or similar data gathering and extraction tools.</li>
-    <li>Attempt to impersonate another user or person or use the account of another user.</li>
-    <li>Sell or otherwise transfer your account or profile.</li>
-    <li>Use any information obtained from the App in order to harass, abuse, or harm another person.</li>
-    <li>Use the App as part of any effort to compete with us or otherwise use the App and/or the Content for any revenue-generating endeavor or commercial enterprise not authorized by us.</li>
-    <li>Decipher, decompile, disassemble, or reverse engineer any of the software comprising or in any way making up a part of the App.</li>
-    <li>Attempt to bypass any measures of the App designed to prevent or restrict access to the App, or any portion of the App.</li>
-    <li>Harass, annoy, intimidate, or threaten any of our employees or agents engaged in providing any portion of the App to you.</li>
-    <li>Delete the copyright or other proprietary rights notice from any Content.</li>
-    <li>Upload or transmit viruses, Trojan horses, or other malicious material that interferes with any party's uninterrupted use and enjoyment of the App.</li>
-    <li>Use the App in a manner inconsistent with any applicable laws or regulations.</li>
-    <li>Create multiple accounts to circumvent subscription requirements or any access restrictions.</li>
-  </ol>
+  <main class="container layout">
 
-  <h2>MOBILE APPLICATION LICENSE</h2>
-  <p>We grant you a revocable, non-exclusive, non-transferable, limited right to install and use the App on wireless electronic devices owned or controlled by you, and to access and use the App on such devices strictly in accordance with the terms and conditions of this license. You shall not: (1) decompile, reverse engineer, disassemble, attempt to derive the source code of, or decrypt the application; (2) make any modification, adaptation, improvement, enhancement, translation, or derivative work from the application; (3) violate any applicable laws, rules, or regulations in connection with your access or use of the application; (4) remove, alter, or obscure any proprietary notice posted by us or the licensors of the application; (5) use the application for any revenue-generating endeavor or commercial enterprise for which it is not designed or intended; (6) use the application to send automated queries to any website or to send any unsolicited commercial email; or (7) use any proprietary information or interfaces in the design, development, manufacture, or distribution of any applications or services competitive with the App.</p>
-  <p><strong>Apple and Android Devices.</strong> The following terms apply when you use the App obtained from the Apple App Store or Google Play (each an "App Distributor"): (1) the license granted to you is limited to a non-transferable license to use the App on a device that utilizes the Apple iOS or Android operating system, as applicable, and in accordance with the usage rules set forth in the applicable App Distributor's terms of service; (2) we are responsible for providing maintenance and support services with respect to the App as specified in these Terms, and you acknowledge that each App Distributor has no obligation to furnish any maintenance and support services; (3) in the event of any failure of the App to conform to any applicable warranty, you may notify the applicable App Distributor, and the App Distributor may refund the purchase price, if any, paid for the App; (4) you represent and warrant that you are not located in a country subject to a Canadian or U.S. government embargo and are not listed on any government list of prohibited or restricted parties; and (5) you acknowledge and agree that the App Distributors are third-party beneficiaries of these Terms and will have the right to enforce them against you.</p>
+    <!-- Table of contents -->
 
-  <h2>DATA ACCURACY</h2>
-  <p>Incident data displayed in the App is sourced from third-party traffic data providers. TowAlert does not guarantee the accuracy, completeness, or timeliness of any incident information. Do not rely solely on TowAlert for safety-critical decisions. We provide leads only — users are responsible for independently verifying road conditions before responding.</p>
+    <nav class="sidebar" aria-label="Table of contents">
 
-  <h2>APP MANAGEMENT</h2>
-  <p>We reserve the right, but not the obligation, to: (1) monitor the App for violations of these Terms; (2) take appropriate legal action against anyone who, in our sole discretion, violates the law or these Terms, including reporting such user to law enforcement authorities; (3) in our sole discretion and without limitation, refuse, restrict access to, limit the availability of, or disable any portion of the App; and (4) otherwise manage the App in a manner designed to protect our rights and property and to facilitate the proper functioning of the App.</p>
+      <h2>On this page</h2>
 
-  <h2>PRIVACY POLICY</h2>
-  <p>We care about data privacy and security. Please review our Privacy Policy at <a href="https://towalert.github.io/TowAlert-Legal/privacy-policy.html">https://towalert.github.io/TowAlert-Legal/privacy-policy.html</a>. By using the App, you agree to be bound by our Privacy Policy, which is incorporated into these Terms. The App is hosted in Canada. If you access the App from any other region of the world with laws governing personal data collection, use, or disclosure that differ from applicable laws in Canada, then through your continued use of the App, you agree to have your data transferred to and processed in Canada.</p>
+      <div class="sidebar-links">
+        <a href="#agreement">01. Agreement to Terms</a>
+        <a href="#intellectual-property">02. Intellectual Property Rights</a>
+        <a href="#representations">03. User Representations</a>
+        <a href="#registration">04. User Registration</a>
+        <a href="#payment">05. Fees and Payment</a>
+        <a href="#trial">06. Free Trial</a>
+        <a href="#cancellation">07. Cancellation</a>
+        <a href="#prohibited">08. Prohibited Activities</a>
+        <a href="#license">09. Mobile Application License</a>
+        <a href="#accuracy">10. Data Accuracy</a>
+        <a href="#management">11. App Management</a>
+        <a href="#privacy">12. Privacy Policy</a>
+        <a href="#termination">13. Term and Termination</a>
+        <a href="#modifications">14. Modifications and Interruptions</a>
+        <a href="#disclaimer">15. Disclaimer of Warranties</a>
+        <a href="#liability">16. Limitation of Liability</a>
+        <a href="#indemnification">17. Indemnification</a>
+        <a href="#user-data">18. User Data</a>
+        <a href="#disputes">19. Dispute Resolution</a>
+        <a href="#governing-law">20. Governing Law</a>
+        <a href="#miscellaneous">21. Miscellaneous</a>
+        <a href="#contact">22. Contact</a>
+      </div>
 
-  <h2>TERM AND TERMINATION</h2>
-  <p>These Terms shall remain in full force and effect while you use the App. WITHOUT LIMITING ANY OTHER PROVISION OF THESE TERMS, WE RESERVE THE RIGHT TO, IN OUR SOLE DISCRETION AND WITHOUT NOTICE OR LIABILITY, DENY ACCESS TO AND USE OF THE APP TO ANY PERSON FOR ANY REASON, INCLUDING FOR BREACH OF ANY REPRESENTATION, WARRANTY, OR COVENANT CONTAINED IN THESE TERMS OR OF ANY APPLICABLE LAW OR REGULATION. WE MAY TERMINATE YOUR USE OR PARTICIPATION IN THE APP OR DELETE YOUR ACCOUNT AND ANY CONTENT OR INFORMATION THAT YOU POSTED AT ANY TIME, WITHOUT WARNING, IN OUR SOLE DISCRETION.</p>
-  <p>If we terminate or suspend your account for any reason, you are prohibited from registering and creating a new account under your name, a fake or borrowed name, or the name of any third party. In addition to terminating or suspending your account, we reserve the right to take appropriate legal action, including pursuing civil, criminal, and injunctive redress.</p>
+    </nav>
 
-  <h2>MODIFICATIONS AND INTERRUPTIONS</h2>
-  <p>We reserve the right to change, modify, or remove the contents of the App at any time or for any reason at our sole discretion without notice. We also reserve the right to modify or discontinue all or part of the App without notice at any time. We will not be liable to you or any third party for any modification, price change, suspension, or discontinuance of the App. We cannot guarantee the App will be available at all times. We may experience hardware, software, or other problems or need to perform maintenance related to the App, resulting in interruptions, delays, or errors. You agree that we have no liability whatsoever for any loss, damage, or inconvenience caused by your inability to access or use the App during any downtime or discontinuance.</p>
+    <!-- Terms of Service -->
 
-  <h2>DISCLAIMER OF WARRANTIES</h2>
-  <p>THE APP IS PROVIDED ON AN AS-IS AND AS-AVAILABLE BASIS. YOU AGREE THAT YOUR USE OF THE APP AND OUR SERVICES WILL BE AT YOUR SOLE RISK. TO THE FULLEST EXTENT PERMITTED BY LAW, WE DISCLAIM ALL WARRANTIES, EXPRESS OR IMPLIED, IN CONNECTION WITH THE APP AND YOUR USE THEREOF, INCLUDING, WITHOUT LIMITATION, THE IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. WE MAKE NO WARRANTIES OR REPRESENTATIONS ABOUT THE ACCURACY OR COMPLETENESS OF THE APP'S CONTENT AND WE WILL ASSUME NO LIABILITY OR RESPONSIBILITY FOR ANY ERRORS, MISTAKES, OR INACCURACIES OF CONTENT; PERSONAL INJURY OR PROPERTY DAMAGE RESULTING FROM YOUR USE OF THE APP; ANY UNAUTHORIZED ACCESS TO OR USE OF OUR SERVERS; ANY INTERRUPTION OR CESSATION OF TRANSMISSION TO OR FROM THE APP; OR ANY BUGS, VIRUSES, OR OTHER HARMFUL CODE TRANSMITTED THROUGH THE APP BY ANY THIRD PARTY.</p>
+    <article class="policy" aria-label="Terms of Service for TowAlert">
 
-  <h2>LIMITATION OF LIABILITY</h2>
-  <p>IN NO EVENT WILL WE OR OUR DIRECTORS, EMPLOYEES, OR AGENTS BE LIABLE TO YOU OR ANY THIRD PARTY FOR ANY DIRECT, INDIRECT, CONSEQUENTIAL, EXEMPLARY, INCIDENTAL, SPECIAL, OR PUNITIVE DAMAGES, INCLUDING LOST PROFIT, LOST REVENUE, LOSS OF DATA, OR OTHER DAMAGES ARISING FROM YOUR USE OF THE APP, EVEN IF WE HAVE BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. NOTWITHSTANDING ANYTHING TO THE CONTRARY CONTAINED HEREIN, OUR LIABILITY TO YOU FOR ANY CAUSE WHATSOEVER WILL AT ALL TIMES BE LIMITED TO THE AMOUNT PAID, IF ANY, BY YOU TO US DURING THE THREE (3) MONTH PERIOD PRIOR TO ANY CAUSE OF ACTION ARISING.</p>
+      <section id="agreement">
 
-  <h2>INDEMNIFICATION</h2>
-  <p>You agree to defend, indemnify, and hold us harmless, including our subsidiaries, affiliates, and all of our respective officers, agents, partners, and employees, from and against any loss, damage, liability, claim, or demand, including reasonable attorneys' fees and expenses, made by any third party due to or arising out of: (1) use of the App; (2) breach of these Terms; (3) any breach of your representations and warranties set forth in these Terms; (4) your violation of the rights of a third party, including but not limited to intellectual property rights; or (5) any harmful act toward any other user of the App. We reserve the right, at your expense, to assume the exclusive defense and control of any matter for which you are required to indemnify us.</p>
+        <h2>
+          <span class="section-number" aria-hidden="true">01</span>
+          Agreement to Terms
+        </h2>
 
-  <h2>USER DATA</h2>
-  <p>We will maintain certain data that you transmit to the App for the purpose of managing the performance of the App, as well as data relating to your use of the App. Although we perform regular routine backups of data, you are solely responsible for all data that you transmit or that relates to any activity you have undertaken using the App. You agree that we shall have no liability to you for any loss or corruption of any such data, and you hereby waive any right of action against us arising from any such loss or corruption of such data.</p>
+        <p>
+          <strong>Disclaimer:</strong> TowAlert provides real-time
+          traffic incident information as leads only and is not
+          liable for any damages that may occur when our users
+          act upon this information. We assume all tow operators
+          will operate in full compliance with local laws and
+          regulations. These Terms of Service constitute a legally
+          binding agreement made between you, whether personally
+          or on behalf of an entity ("you"), and TowAlert
+          ("Company", "we", "us", or "our"), concerning your access
+          to and use of the TowAlert mobile application and any
+          related media, media channel, or mobile service
+          (collectively, the "App"). You agree that by accessing
+          the App, you have read, understood, and agree to be
+          bound by all of these Terms of Service.
+          IF YOU DO NOT AGREE WITH ALL OF THESE TERMS, THEN YOU
+          ARE EXPRESSLY PROHIBITED FROM USING THE APP AND YOU
+          MUST DISCONTINUE USE IMMEDIATELY.
+        </p>
 
-  <h2>DISPUTE RESOLUTION</h2>
-  <p><strong>Informal Negotiations.</strong> To expedite resolution and control the cost of any dispute, controversy, or claim related to these Terms ("Dispute"), the parties agree to first attempt to negotiate any Dispute informally for at least thirty (30) days before initiating arbitration. Such informal negotiations commence upon written notice from one party to the other.</p>
-  <p><strong>Binding Arbitration.</strong> If informal negotiations fail to resolve the Dispute, it shall be referred to and finally resolved by binding arbitration. The seat of arbitration shall be Toronto, Ontario, Canada. The language to be used in the arbitral proceedings shall be English. The governing law of these Terms shall be the substantive law of the Province of Ontario, Canada.</p>
-  <p><strong>Restrictions.</strong> Any arbitration shall be limited to the Dispute between the parties individually. No arbitration shall be joined with any other proceeding, and there is no right or authority for any Dispute to be arbitrated on a class-action basis.</p>
+        <p>
+          We reserve the right, in our sole discretion, to make
+          changes or modifications to these Terms at any time
+          and for any reason. We will alert you about any changes
+          by updating the "Last updated" date of these Terms, and
+          you waive any right to receive specific notice of each
+          such change. Your continued use of the App after the
+          date such revised Terms are posted constitutes your
+          acceptance of the changes.
+        </p>
 
-  <h2>GOVERNING LAW</h2>
-  <p>These Terms are governed by and construed in accordance with the laws of the Province of Ontario, Canada, without regard to conflict of law principles. You irrevocably consent that the courts of Ontario shall have exclusive jurisdiction to resolve any dispute which may arise in connection with these Terms.</p>
+        <p>
+          The App is intended for users who are at least 18 years
+          old. Persons under the age of 18 are not permitted to
+          use or register for the App.
+        </p>
 
-  <h2>MISCELLANEOUS</h2>
-  <p>These Terms and any policies or operating rules posted by us on the App constitute the entire agreement and understanding between you and us. Our failure to exercise or enforce any right or provision of these Terms shall not operate as a waiver of such right or provision. These Terms operate to the fullest extent permissible by law. We may assign any or all of our rights and obligations to others at any time. If any provision or part of a provision of these Terms is determined to be unlawful, void, or unenforceable, that provision is deemed severable from these Terms and does not affect the validity and enforceability of any remaining provisions. There is no joint venture, partnership, employment, or agency relationship created between you and us as a result of these Terms or use of the App.</p>
+      </section>
 
-  <h2>CONTACT</h2>
-  <p>For questions about these Terms, contact us at:<br>
-  TowAlert<br>
-  Ottawa, Ontario, Canada<br>
-  <a href="mailto:towalertsupport@gmail.com">towalertsupport@gmail.com</a></p>
+      <section id="intellectual-property">
+
+        <h2>
+          <span class="section-number" aria-hidden="true">02</span>
+          Intellectual Property Rights
+        </h2>
+
+        <p>
+          Unless otherwise indicated, the App is our proprietary
+          property and all source code, databases, functionality,
+          software, designs, audio, video, text, photographs, and
+          graphics on the App (collectively, the "Content") and
+          the trademarks, service marks, and logos contained
+          therein (the "Marks") are owned or controlled by us or
+          licensed to us, and are protected by copyright and
+          trademark laws and various other intellectual property
+          rights and unfair competition laws of Canada,
+          international copyright laws, and international
+          conventions. The Content and the Marks are provided
+          "AS IS" for your information and personal use only.
+          Except as expressly provided in these Terms, no part
+          of the App and no Content or Marks may be copied,
+          reproduced, republished, uploaded, posted, publicly
+          displayed, encoded, translated, transmitted, distributed,
+          sold, licensed, or otherwise exploited for any
+          commercial purpose whatsoever, without our express
+          prior written permission.
+        </p>
+
+      </section>
+
+      <section id="representations">
+
+        <h2>
+          <span class="section-number" aria-hidden="true">03</span>
+          User Representations
+        </h2>
+
+        <p>
+          By using the App, you represent and warrant that:
+          (1) all registration information you submit will be
+          true, accurate, current, and complete;
+          (2) you will maintain the accuracy of such information
+          and promptly update such registration information as
+          necessary;
+          (3) you have the legal capacity and you agree to comply
+          with these Terms;
+          (4) you are not a minor in the jurisdiction in which
+          you reside;
+          (5) you will not access the App through automated or
+          non-human means, whether through a bot, script, or
+          otherwise;
+          (6) you will not use the App for any illegal or
+          unauthorized purpose; and
+          (7) your use of the App will not violate any applicable
+          law or regulation.
+        </p>
+
+        <p>
+          If you provide any information that is untrue,
+          inaccurate, not current, or incomplete, we have the
+          right to suspend or terminate your account and refuse
+          any and all current or future use of the App.
+        </p>
+
+      </section>
+
+      <section id="registration">
+
+        <h2>
+          <span class="section-number" aria-hidden="true">04</span>
+          User Registration
+        </h2>
+
+        <p>
+          You are required to register to use the App. You agree
+          to keep your password confidential and will be
+          responsible for all use of your account and password.
+          Only one active session is permitted per account at a
+          time — logging in on a new device will automatically
+          sign out any existing session. Account sharing is
+          strictly prohibited. We reserve the right to force a
+          log-out or terminate any account we suspect is engaged
+          in account sharing. We reserve the right to remove,
+          reclaim, or change a username you select if we
+          determine, in our sole discretion, that such username
+          is inappropriate, obscene, or otherwise objectionable.
+        </p>
+
+      </section>
+
+      <section id="payment">
+
+        <h2>
+          <span class="section-number" aria-hidden="true">05</span>
+          Fees and Payment
+        </h2>
+
+        <p>
+          TowAlert offers a Premium subscription at $30/month
+          (Canadian Dollars). You may be required to pay a fee
+          to access certain features of the App. You agree to
+          provide current, complete, and accurate purchase and
+          account information for all purchases made via the App.
+          You further agree to promptly update account and
+          payment information, including email address, payment
+          method, and payment card expiration date, so that we
+          can complete your transactions and contact you as needed.
+        </p>
+
+        <p>
+          All payments are processed through the Apple App Store
+          or Google Play Store, as applicable, and are subject
+          to their respective terms and policies. We may change
+          prices at any time with reasonable notice. All payments
+          shall be in Canadian Dollars.
+        </p>
+
+        <p>
+          If your purchase is subject to recurring charges, you
+          consent to our charging your payment method on a
+          recurring basis without requiring your prior approval
+          for each recurring charge, until you notify us of your
+          cancellation. We reserve the right to correct any
+          errors or mistakes in pricing, even if we have already
+          requested or received payment.
+        </p>
+
+      </section>
+
+      <section id="trial">
+
+        <h2>
+          <span class="section-number" aria-hidden="true">06</span>
+          Free Trial
+        </h2>
+
+        <p>
+          We offer a 7-day free trial to new subscribers who
+          register with the App. Your account will be charged
+          according to your chosen subscription plan at the end
+          of the free trial period unless you cancel at least
+          24 hours before the trial ends. The free trial is
+          available to new subscribers only and may not be
+          combined with any other offer.
+        </p>
+
+      </section>
+
+      <section id="cancellation">
+
+        <h2>
+          <span class="section-number" aria-hidden="true">07</span>
+          Cancellation
+        </h2>
+
+        <p>
+          You can cancel your subscription at any time through
+          your Apple App Store or Google Play account settings.
+          Your cancellation will take effect at the end of the
+          current paid billing period. We do not offer refunds
+          for partial subscription periods. If you are
+          unsatisfied with our services, please contact us at
+          <a href="mailto:towalertsupport@gmail.com">
+            towalertsupport@gmail.com</a>.
+        </p>
+
+      </section>
+
+      <section id="prohibited">
+
+        <h2>
+          <span class="section-number" aria-hidden="true">08</span>
+          Prohibited Activities
+        </h2>
+
+        <p>
+          You may not access or use the App for any purpose
+          other than that for which we make the App available.
+          As a user of the App, you agree not to:
+        </p>
+
+        <ol>
+          <li>
+            Systematically retrieve data or other content from
+            the App to create or compile, directly or indirectly,
+            a collection, compilation, database, or directory
+            without written permission from us.
+          </li>
+
+          <li>
+            Make any unauthorized use of the App, including
+            collecting email addresses of users by electronic
+            or other means for the purpose of sending unsolicited
+            email, or creating user accounts by automated means
+            or under false pretenses.
+          </li>
+
+          <li>
+            Circumvent, disable, or otherwise interfere with
+            security-related features of the App, including
+            features that prevent or restrict the use or copying
+            of any Content.
+          </li>
+
+          <li>
+            Trick, defraud, or mislead us and other users,
+            especially in any attempt to learn sensitive account
+            information such as user passwords.
+          </li>
+
+          <li>
+            Make improper use of our support services or submit
+            false reports of abuse or misconduct.
+          </li>
+
+          <li>
+            Interfere with, disrupt, or create an undue burden
+            on the App or the networks or services connected
+            to the App.
+          </li>
+
+          <li>
+            Engage in any automated use of the system, such as
+            using scripts or bots, or using any data mining,
+            robots, or similar data gathering and extraction tools.
+          </li>
+
+          <li>
+            Attempt to impersonate another user or person or
+            use the account of another user.
+          </li>
+
+          <li>
+            Sell or otherwise transfer your account or profile.
+          </li>
+
+          <li>
+            Use any information obtained from the App in order
+            to harass, abuse, or harm another person.
+          </li>
+
+          <li>
+            Use the App as part of any effort to compete with
+            us or otherwise use the App and/or the Content for
+            any revenue-generating endeavor or commercial
+            enterprise not authorized by us.
+          </li>
+
+          <li>
+            Decipher, decompile, disassemble, or reverse engineer
+            any of the software comprising or in any way making
+            up a part of the App.
+          </li>
+
+          <li>
+            Attempt to bypass any measures of the App designed
+            to prevent or restrict access to the App, or any
+            portion of the App.
+          </li>
+
+          <li>
+            Harass, annoy, intimidate, or threaten any of our
+            employees or agents engaged in providing any portion
+            of the App to you.
+          </li>
+
+          <li>
+            Delete the copyright or other proprietary rights
+            notice from any Content.
+          </li>
+
+          <li>
+            Upload or transmit viruses, Trojan horses, or other
+            malicious material that interferes with any party's
+            uninterrupted use and enjoyment of the App.
+          </li>
+
+          <li>
+            Use the App in a manner inconsistent with any
+            applicable laws or regulations.
+          </li>
+
+          <li>
+            Create multiple accounts to circumvent subscription
+            requirements or any access restrictions.
+          </li>
+        </ol>
+
+      </section>
+
+      <section id="license">
+
+        <h2>
+          <span class="section-number" aria-hidden="true">09</span>
+          Mobile Application License
+        </h2>
+
+        <p>
+          We grant you a revocable, non-exclusive,
+          non-transferable, limited right to install and use
+          the App on wireless electronic devices owned or
+          controlled by you, and to access and use the App on
+          such devices strictly in accordance with the terms
+          and conditions of this license. You shall not:
+          (1) decompile, reverse engineer, disassemble, attempt
+          to derive the source code of, or decrypt the application;
+          (2) make any modification, adaptation, improvement,
+          enhancement, translation, or derivative work from the
+          application;
+          (3) violate any applicable laws, rules, or regulations
+          in connection with your access or use of the application;
+          (4) remove, alter, or obscure any proprietary notice
+          posted by us or the licensors of the application;
+          (5) use the application for any revenue-generating
+          endeavor or commercial enterprise for which it is not
+          designed or intended;
+          (6) use the application to send automated queries to
+          any website or to send any unsolicited commercial email;
+          or (7) use any proprietary information or interfaces
+          in the design, development, manufacture, or distribution
+          of any applications or services competitive with the App.
+        </p>
+
+        <p>
+          <strong>Apple and Android Devices.</strong>
+          The following terms apply when you use the App obtained
+          from the Apple App Store or Google Play (each an
+          "App Distributor"):
+          (1) the license granted to you is limited to a
+          non-transferable license to use the App on a device
+          that utilizes the Apple iOS or Android operating system,
+          as applicable, and in accordance with the usage rules
+          set forth in the applicable App Distributor's terms
+          of service;
+          (2) we are responsible for providing maintenance and
+          support services with respect to the App as specified
+          in these Terms, and you acknowledge that each App
+          Distributor has no obligation to furnish any maintenance
+          and support services;
+          (3) in the event of any failure of the App to conform
+          to any applicable warranty, you may notify the
+          applicable App Distributor, and the App Distributor
+          may refund the purchase price, if any, paid for the App;
+          (4) you represent and warrant that you are not located
+          in a country subject to a Canadian or U.S. government
+          embargo and are not listed on any government list of
+          prohibited or restricted parties; and
+          (5) you acknowledge and agree that the App Distributors
+          are third-party beneficiaries of these Terms and will
+          have the right to enforce them against you.
+        </p>
+
+      </section>
+
+      <section id="accuracy">
+
+        <h2>
+          <span class="section-number" aria-hidden="true">10</span>
+          Data Accuracy
+        </h2>
+
+        <p>
+          Incident data displayed in the App is sourced from
+          third-party traffic data providers. TowAlert does not
+          guarantee the accuracy, completeness, or timeliness
+          of any incident information. Do not rely solely on
+          TowAlert for safety-critical decisions. We provide
+          leads only — users are responsible for independently
+          verifying road conditions before responding.
+        </p>
+
+      </section>
+
+      <section id="management">
+
+        <h2>
+          <span class="section-number" aria-hidden="true">11</span>
+          App Management
+        </h2>
+
+        <p>
+          We reserve the right, but not the obligation, to:
+          (1) monitor the App for violations of these Terms;
+          (2) take appropriate legal action against anyone who,
+          in our sole discretion, violates the law or these
+          Terms, including reporting such user to law enforcement
+          authorities;
+          (3) in our sole discretion and without limitation,
+          refuse, restrict access to, limit the availability of,
+          or disable any portion of the App; and
+          (4) otherwise manage the App in a manner designed to
+          protect our rights and property and to facilitate the
+          proper functioning of the App.
+        </p>
+
+      </section>
+
+      <section id="privacy">
+
+        <h2>
+          <span class="section-number" aria-hidden="true">12</span>
+          Privacy Policy
+        </h2>
+
+        <p>
+          We care about data privacy and security. Please review
+          our Privacy Policy at
+          <a href="https://towalert.github.io/TowAlert-Legal/privacy-policy.html">
+            https://towalert.github.io/TowAlert-Legal/privacy-policy.html</a>.
+          By using the App, you agree to be bound by our Privacy
+          Policy, which is incorporated into these Terms.
+          The App is hosted in Canada. If you access the App
+          from any other region of the world with laws governing
+          personal data collection, use, or disclosure that
+          differ from applicable laws in Canada, then through
+          your continued use of the App, you agree to have your
+          data transferred to and processed in Canada.
+        </p>
+
+      </section>
+
+      <section id="termination">
+
+        <h2>
+          <span class="section-number" aria-hidden="true">13</span>
+          Term and Termination
+        </h2>
+
+        <p>
+          These Terms shall remain in full force and effect
+          while you use the App. WITHOUT LIMITING ANY OTHER
+          PROVISION OF THESE TERMS, WE RESERVE THE RIGHT TO,
+          IN OUR SOLE DISCRETION AND WITHOUT NOTICE OR LIABILITY,
+          DENY ACCESS TO AND USE OF THE APP TO ANY PERSON FOR
+          ANY REASON, INCLUDING FOR BREACH OF ANY REPRESENTATION,
+          WARRANTY, OR COVENANT CONTAINED IN THESE TERMS OR OF
+          ANY APPLICABLE LAW OR REGULATION. WE MAY TERMINATE
+          YOUR USE OR PARTICIPATION IN THE APP OR DELETE YOUR
+          ACCOUNT AND ANY CONTENT OR INFORMATION THAT YOU POSTED
+          AT ANY TIME, WITHOUT WARNING, IN OUR SOLE DISCRETION.
+        </p>
+
+        <p>
+          If we terminate or suspend your account for any reason,
+          you are prohibited from registering and creating a new
+          account under your name, a fake or borrowed name, or
+          the name of any third party. In addition to terminating
+          or suspending your account, we reserve the right to
+          take appropriate legal action, including pursuing
+          civil, criminal, and injunctive redress.
+        </p>
+
+      </section>
+
+      <section id="modifications">
+
+        <h2>
+          <span class="section-number" aria-hidden="true">14</span>
+          Modifications and Interruptions
+        </h2>
+
+        <p>
+          We reserve the right to change, modify, or remove the
+          contents of the App at any time or for any reason at
+          our sole discretion without notice. We also reserve
+          the right to modify or discontinue all or part of the
+          App without notice at any time. We will not be liable
+          to you or any third party for any modification, price
+          change, suspension, or discontinuance of the App.
+          We cannot guarantee the App will be available at all
+          times. We may experience hardware, software, or other
+          problems or need to perform maintenance related to the
+          App, resulting in interruptions, delays, or errors.
+          You agree that we have no liability whatsoever for any
+          loss, damage, or inconvenience caused by your inability
+          to access or use the App during any downtime or
+          discontinuance.
+        </p>
+
+      </section>
+
+      <section id="disclaimer">
+
+        <h2>
+          <span class="section-number" aria-hidden="true">15</span>
+          Disclaimer of Warranties
+        </h2>
+
+        <p>
+          THE APP IS PROVIDED ON AN AS-IS AND AS-AVAILABLE
+          BASIS. YOU AGREE THAT YOUR USE OF THE APP AND OUR
+          SERVICES WILL BE AT YOUR SOLE RISK. TO THE FULLEST
+          EXTENT PERMITTED BY LAW, WE DISCLAIM ALL WARRANTIES,
+          EXPRESS OR IMPLIED, IN CONNECTION WITH THE APP AND
+          YOUR USE THEREOF, INCLUDING, WITHOUT LIMITATION,
+          THE IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS
+          FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.
+          WE MAKE NO WARRANTIES OR REPRESENTATIONS ABOUT THE
+          ACCURACY OR COMPLETENESS OF THE APP'S CONTENT AND WE
+          WILL ASSUME NO LIABILITY OR RESPONSIBILITY FOR ANY
+          ERRORS, MISTAKES, OR INACCURACIES OF CONTENT; PERSONAL
+          INJURY OR PROPERTY DAMAGE RESULTING FROM YOUR USE OF
+          THE APP; ANY UNAUTHORIZED ACCESS TO OR USE OF OUR
+          SERVERS; ANY INTERRUPTION OR CESSATION OF TRANSMISSION
+          TO OR FROM THE APP; OR ANY BUGS, VIRUSES, OR OTHER
+          HARMFUL CODE TRANSMITTED THROUGH THE APP BY ANY
+          THIRD PARTY.
+        </p>
+
+      </section>
+
+      <section id="liability">
+
+        <h2>
+          <span class="section-number" aria-hidden="true">16</span>
+          Limitation of Liability
+        </h2>
+
+        <p>
+          IN NO EVENT WILL WE OR OUR DIRECTORS, EMPLOYEES, OR
+          AGENTS BE LIABLE TO YOU OR ANY THIRD PARTY FOR ANY
+          DIRECT, INDIRECT, CONSEQUENTIAL, EXEMPLARY, INCIDENTAL,
+          SPECIAL, OR PUNITIVE DAMAGES, INCLUDING LOST PROFIT,
+          LOST REVENUE, LOSS OF DATA, OR OTHER DAMAGES ARISING
+          FROM YOUR USE OF THE APP, EVEN IF WE HAVE BEEN ADVISED
+          OF THE POSSIBILITY OF SUCH DAMAGES. NOTWITHSTANDING
+          ANYTHING TO THE CONTRARY CONTAINED HEREIN, OUR LIABILITY
+          TO YOU FOR ANY CAUSE WHATSOEVER WILL AT ALL TIMES BE
+          LIMITED TO THE AMOUNT PAID, IF ANY, BY YOU TO US DURING
+          THE THREE (3) MONTH PERIOD PRIOR TO ANY CAUSE OF
+          ACTION ARISING.
+        </p>
+
+      </section>
+
+      <section id="indemnification">
+
+        <h2>
+          <span class="section-number" aria-hidden="true">17</span>
+          Indemnification
+        </h2>
+
+        <p>
+          You agree to defend, indemnify, and hold us harmless,
+          including our subsidiaries, affiliates, and all of
+          our respective officers, agents, partners, and employees,
+          from and against any loss, damage, liability, claim,
+          or demand, including reasonable attorneys' fees and
+          expenses, made by any third party due to or arising
+          out of:
+          (1) use of the App;
+          (2) breach of these Terms;
+          (3) any breach of your representations and warranties
+          set forth in these Terms;
+          (4) your violation of the rights of a third party,
+          including but not limited to intellectual property
+          rights; or
+          (5) any harmful act toward any other user of the App.
+          We reserve the right, at your expense, to assume the
+          exclusive defense and control of any matter for which
+          you are required to indemnify us.
+        </p>
+
+      </section>
+
+      <section id="user-data">
+
+        <h2>
+          <span class="section-number" aria-hidden="true">18</span>
+          User Data
+        </h2>
+
+        <p>
+          We will maintain certain data that you transmit to
+          the App for the purpose of managing the performance
+          of the App, as well as data relating to your use of
+          the App. Although we perform regular routine backups
+          of data, you are solely responsible for all data that
+          you transmit or that relates to any activity you have
+          undertaken using the App. You agree that we shall have
+          no liability to you for any loss or corruption of any
+          such data, and you hereby waive any right of action
+          against us arising from any such loss or corruption
+          of such data.
+        </p>
+
+      </section>
+
+      <section id="disputes">
+
+        <h2>
+          <span class="section-number" aria-hidden="true">19</span>
+          Dispute Resolution
+        </h2>
+
+        <p>
+          <strong>Informal Negotiations.</strong>
+          To expedite resolution and control the cost of any
+          dispute, controversy, or claim related to these Terms
+          ("Dispute"), the parties agree to first attempt to
+          negotiate any Dispute informally for at least thirty
+          (30) days before initiating arbitration. Such informal
+          negotiations commence upon written notice from one
+          party to the other.
+        </p>
+
+        <p>
+          <strong>Binding Arbitration.</strong>
+          If informal negotiations fail to resolve the Dispute,
+          it shall be referred to and finally resolved by binding
+          arbitration. The seat of arbitration shall be Toronto,
+          Ontario, Canada. The language to be used in the arbitral
+          proceedings shall be English. The governing law of
+          these Terms shall be the substantive law of the
+          Province of Ontario, Canada.
+        </p>
+
+        <p>
+          <strong>Restrictions.</strong>
+          Any arbitration shall be limited to the Dispute between
+          the parties individually. No arbitration shall be joined
+          with any other proceeding, and there is no right or
+          authority for any Dispute to be arbitrated on a
+          class-action basis.
+        </p>
+
+      </section>
+
+      <section id="governing-law">
+
+        <h2>
+          <span class="section-number" aria-hidden="true">20</span>
+          Governing Law
+        </h2>
+
+        <p>
+          These Terms are governed by and construed in accordance
+          with the laws of the Province of Ontario, Canada,
+          without regard to conflict of law principles. You
+          irrevocably consent that the courts of Ontario shall
+          have exclusive jurisdiction to resolve any dispute
+          which may arise in connection with these Terms.
+        </p>
+
+      </section>
+
+      <section id="miscellaneous">
+
+        <h2>
+          <span class="section-number" aria-hidden="true">21</span>
+          Miscellaneous
+        </h2>
+
+        <p>
+          These Terms and any policies or operating rules posted
+          by us on the App constitute the entire agreement and
+          understanding between you and us. Our failure to
+          exercise or enforce any right or provision of these
+          Terms shall not operate as a waiver of such right or
+          provision. These Terms operate to the fullest extent
+          permissible by law. We may assign any or all of our
+          rights and obligations to others at any time. If any
+          provision or part of a provision of these Terms is
+          determined to be unlawful, void, or unenforceable,
+          that provision is deemed severable from these Terms
+          and does not affect the validity and enforceability
+          of any remaining provisions. There is no joint venture,
+          partnership, employment, or agency relationship created
+          between you and us as a result of these Terms or use
+          of the App.
+        </p>
+
+      </section>
+
+      <section id="contact">
+
+        <h2>
+          <span class="section-number" aria-hidden="true">22</span>
+          Contact
+        </h2>
+
+        <p>
+          For questions about these Terms, contact us at:
+        </p>
+
+        <p>
+          <strong>TowAlert</strong><br>
+          Ottawa, Ontario, Canada
+        </p>
+
+        <a
+          class="contact-link"
+          href="mailto:towalertsupport@gmail.com"
+        >
+          towalertsupport@gmail.com
+        </a>
+
+      </section>
+
+    </article>
+
+  </main>
+
+  <!-- Footer -->
+
+  <footer>
+    <div class="container footer-content">
+
+      <span>
+        &copy; 2026 TowAlert. All rights reserved.
+      </span>
+
+      <a href="privacy-policy.html">Privacy Policy</a>
+
+      <a href="#top">Back to top &uarr;</a>
+
+    </div>
+  </footer>
 
 </body>
 </html>
